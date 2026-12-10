@@ -24,13 +24,45 @@
 [data-theme="dark"] .studio-hero .hero-aurora {
   background: radial-gradient(ellipse at 77% 39%,#3b55bd65,transparent 60%),linear-gradient(145deg,var(--paper),var(--technology-pearl));
 }
-.studio-hero h1 > span {
+.studio-hero h1 {
+  max-width: none;
+  font-size: clamp(3.15rem,6.25vw,6.45rem);
+  letter-spacing: -.084em;
+}
+.studio-hero .hero-copy { animation: core-arrive .56s ease-out both; }
+@keyframes core-arrive { from { opacity: .88; transform: translateY(11px); } }
+.studio-hero h1 > .gradient-text {
+  display: inline;
   background-image: linear-gradient(111deg,#245cdf,var(--grad-b) 76%,var(--grad-c));
 }
 [data-theme="dark"] .studio-hero h1 > span {
   background-image: linear-gradient(111deg,#8caaff,#c0a7ff 80%);
 }
 .hero-scene-actions { display: flex; gap: 12px; align-items: center; }
+.studio-hero .hero-actions a {
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #abc5ff92;
+  box-shadow: inset 0 1px 1px #ffffffcb,inset 0 -4px 9px #6989ff24,0 7px 22px #315fcd21;
+}
+.studio-hero .hero-actions .btn {
+  background: linear-gradient(121deg,#2358e6,#463bd9 69%,#714bd8);
+}
+.studio-hero .hero-actions .btn-secondary {
+  background: linear-gradient(144deg,var(--paper),color-mix(in srgb,#9cbcff 15%,var(--paper)));
+}
+.studio-hero .hero-actions a::before {
+  content: "";
+  position: absolute;
+  inset: -15% -8%;
+  z-index: -1;
+  background: linear-gradient(115deg,transparent 18%,#eef8ff26 40%,#b1d7ff80 51%,#fff4 57%,transparent 73%);
+  transform: translateX(-94%);
+  transition: transform .62s cubic-bezier(.18,.62,.29,1);
+  pointer-events: none;
+}
+.studio-hero .hero-actions a:hover::before,
+.studio-hero .hero-actions a:focus-visible::before { transform: translateX(91%); }
 .core-motion {
   display: inline-flex;
   align-items: center;
@@ -266,6 +298,7 @@
   .core-frame-corner { inset: 9px; }
 }
 @media (max-width: 700px) {
+  .studio-hero h1 { font-size: clamp(2.92rem,9.85vw,4.8rem); }
   .core-stage-hero { margin: 0 0 16px; }
   .hero-scene-actions { gap: 5px; }
   .core-motion { min-height: 30px; font-size: .56rem; }

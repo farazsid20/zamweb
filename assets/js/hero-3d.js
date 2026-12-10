@@ -1,207 +1,214 @@
-const pieces = [
-  [[-1.13, .59], [1.13, .59], [1.13, 1.12], [-1.13, 1.12]],
-  [[-1.11, -.60], [-.43, -.60], [1.11, .60], [.43, .60]],
-  [[-1.13, -1.12], [1.13, -1.12], [1.13, -.59], [-1.13, -.59]]
-];
+import * as THREE from '../vendor/three/three.module.min.js';
+import { buildTechnologyModel, studioEnvironment } from './technology-model.js';
 
-const vertexSource = `
-  attribute vec3 position;
-  attribute vec3 normal;
-  uniform vec2 aspect;
-  uniform vec3 cameraAngle;
-  uniform vec3 pieceAngle;
-  uniform vec3 offset;
-  uniform vec3 center;
-  uniform float scale;
-  varying vec3 location;
-  varying vec3 surface;
-  varying vec3 local;
-
-  vec3 rotate(vec3 p, vec3 angle) {
-    vec3 s = sin(angle);
-    vec3 c = cos(angle);
-    p.yz = mat2(c.x, s.x, -s.x, c.x) * p.yz;
-    p.xz = mat2(c.y, -s.y, s.y, c.y) * p.xz;
-    p.xy = mat2(c.z, s.z, -s.z, c.z) * p.xy;
-    return p;
+// Positions, Euler angles and scale for each reusable component.
+const pose = (x, y, z, rx, ry, rz, scale) => [x, y, z, rx, ry, rz, scale];
+const omitted = pose(0, 0, 0, 0, 0, 0, 0);
+const space = {
+  hero: {
+    heatSink: pose(0,-1.65,0,0,0,0,.94),
+    opticalPlate: pose(0,-.99,0,0,0,0,.94),
+    motherboard: pose(0,-.39,0,0,0,0,.94),
+    processor: pose(0,.10,0,0,0,0,.96),
+    memory: pose(0,.68,0,0,0,0,.95),
+    interfaceLayer: pose(0,1.12,0,0,0,0,.94),
+    shell: pose(0,1.73,0,0,0,0,.95),
+    energy: pose(0,0,0,0,0,0,.96),
+    orbits: pose(0,-.15,0,0,0,0,1),
+    laptop: pose(-2.64,.30,.73,-.13,.31,.14,.40),
+    phone: pose(2.48,-.08,-.57,.06,.31,-.20,.48),
+    dashboard: pose(2.22,1.45,-.28,-.06,.37,-.16,.53),
+    browser: pose(.66,.99,-2.31,.04,.41,.12,.46),
+    code: pose(-2.03,.80,-1.03,.04,.51,.08,.46),
+    cloud: pose(-2.03,-1.22,.96,0,.21,-.10,.36),
+    shield: pose(2.26,-1.07,.88,0,.52,-.11,.40),
+    cube: pose(2.77,.10,.87,.13,.41,.22,.61),
+    robot: pose(-1.97,-.92,1.71,.23,.50,.12,.56),
+    neural: pose(.37,1.44,-.27,0,.3,0,.41),
+    satellites: pose(0,0,0,0,0,0,.94)
+  },
+  web: {
+    heatSink: pose(.18,-1.28,0,0,.16,0,.47),
+    opticalPlate: pose(.18,-1.10,0,0,.16,0,.61),
+    motherboard: pose(.18,-.96,0,0,.16,0,.44),
+    processor: pose(-.89,-.74,.51,0,.21,0,.43),
+    energy: pose(0,-.41,0,0,0,0,.55),
+    orbits: pose(0,-.46,0,.16,.28,.22,.73),
+    laptop: pose(-.27,-.13,.48,-.08,.40,-.09,1.16),
+    phone: pose(1.38,-.20,1.00,.08,.30,-.18,1.04),
+    browser: pose(-.78,1.06,-.64,-.06,.47,.03,.96),
+    code: pose(1.26,1.04,-.24,-.15,.46,-.16,.56),
+    cloud: pose(-1.61,.43,.71,0,.21,-.09,.54),
+    cube: pose(1.81,.49,.22,.21,.46,.18,.60)
+  },
+  software: {
+    heatSink: pose(.17,-1.15,.21,0,.3,0,.57),
+    motherboard: pose(.18,-.91,.18,0,.34,0,.55),
+    processor: pose(.15,-.60,.18,0,.34,0,.61),
+    energy: pose(0,-.19,0,0,0,0,.53),
+    orbits: pose(.02,-.32,.12,.19,.30,.17,.73),
+    dashboard: pose(-.02,.53,-.06,-.08,.42,-.06,1.36),
+    database: pose(1.53,-.32,.64,.04,.35,-.10,1.11),
+    server: pose(-1.58,-.35,.43,.04,.47,.05,.98),
+    code: pose(-.91,1.27,-1.13,-.08,.46,.13,.55),
+    browser: pose(1.13,1.14,-.93,.13,.39,-.23,.46),
+    robot: pose(-.77,-.85,1.62,.19,.53,.10,.66),
+    cube: pose(1.96,.68,-.20,.31,.47,.19,.57)
+  },
+  ai: {
+    opticalPlate: pose(0,-1.22,.02,0,.32,0,.58),
+    motherboard: pose(0,-1.02,.02,0,.32,0,.49),
+    processor: pose(0,-.76,.02,0,.32,0,.58),
+    energy: pose(0,-.12,.0,0,0,0,.68),
+    orbits: pose(0,.15,0,.27,.31,-.19,.69),
+    neural: pose(0,.19,0,-.01,.41,-.08,1.28),
+    cube: pose(1.78,.83,.41,.28,.58,.20,.73),
+    shield: pose(-1.82,.45,-.01,0,.48,.10,.71),
+    code: pose(1.19,-.54,1.00,.12,.38,-.15,.46),
+    cloud: pose(-1.64,-.39,.71,0,.32,-.07,.49)
+  },
+  stack: {
+    heatSink: pose(0,-1.15,0,0,.27,0,.63),
+    motherboard: pose(0,-.75,0,0,.3,0,.61),
+    opticalPlate: pose(0,-.36,0,0,.32,0,.68),
+    processor: pose(0,.18,0,0,.30,0,1.06),
+    energy: pose(0,-.17,0,0,0,0,.69),
+    orbits: pose(0,.17,0,.18,.12,.16,.79),
+    marks: pose(0,.03,0,0,0,0,1),
+    cube: pose(-1.69,-.19,.65,.16,.32,.23,.53),
+    database: pose(1.57,-.38,-.68,.04,.35,-.14,.60),
+    neural: pose(.3,1.18,-.44,.06,0,.06,.45)
+  },
+  contact: {
+    sphere: pose(0,0,0,0,.15,0,1.05),
+    neural: pose(0,0,0,.12,.25,.24,.88),
+    orbits: pose(0,0,0,.06,0,0,.54),
+    marks: pose(0,0,0,0,0,0,.61),
+    cube: pose(1.54,.41,.42,.35,.65,.49,.39),
+    cloud: pose(-1.57,.31,.31,0,.31,.12,.32),
+    shield: pose(1.04,-.68,1.06,-.09,.47,-.21,.32),
+    energy: pose(0,0,0,0,0,0,.34)
   }
+};
+const cameraPositions = {
+  hero: [.58,.43,10.9],
+  web: [.38,.29,9.1],
+  software: [.37,.27,8.95],
+  ai: [.56,.35,8.9],
+  stack: [.58,.46,8.75],
+  contact: [.52,.31,7.35]
+};
+const layers = new Set(['heatSink','opticalPlate','motherboard','processor','memory','interfaceLayer','shell']);
+const drift = new Set(['cloud','cube','dashboard','database','phone','code','laptop','robot','browser','shield']);
+const mix = (a, b, t) => a + (b - a) * t;
+const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
 
-  void main() {
-    vec3 world = rotate(rotate(position - center, pieceAngle) + center + offset, cameraAngle);
-    float perspective = 4.5 / (4.5 - world.z);
-    gl_Position = vec4(world.xy * aspect * scale * perspective, -world.z * 0.22, 1.0);
-    location = world;
-    surface = rotate(rotate(normal, pieceAngle), cameraAngle);
-    local = position;
-  }
-`;
+export function createTechnologyRenderer(canvas, context, high) {
+  const renderer = new THREE.WebGLRenderer({canvas, context, alpha: true, antialias: high, powerPreference: 'low-power'});
+  renderer.setClearColor(0, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.14;
+  renderer.transmissionResolutionScale = .45;
 
-const fragmentSource = `
-  precision mediump float;
-  uniform float time;
-  varying vec3 location;
-  varying vec3 surface;
-  varying vec3 local;
+  const scene = new THREE.Scene();
+  scene.environment = studioEnvironment(renderer).texture;
+  scene.environmentIntensity = 1.04;
+  scene.add(new THREE.HemisphereLight(0xeff6ff, 0x8e9fc9, 1.92));
+  const key = new THREE.DirectionalLight(0xffffff, 2.3);
+  key.position.set(-3, 8, 6);
+  scene.add(key);
+  const fill = new THREE.DirectionalLight(0x8cafff, 1.8);
+  fill.position.set(7, 3, -4);
+  scene.add(fill);
+  const activeLight = new THREE.PointLight(0x73a8ff, 9, 11, 2);
+  activeLight.position.set(1, 2, 3);
+  scene.add(activeLight);
 
-  void main() {
-    vec3 n = normalize(surface);
-    vec3 view = normalize(vec3(0.0, 0.0, 4.5) - location);
-    vec3 reflection = reflect(-view, n);
-    float diffuse = 0.38 + 0.62 * max(0.0, dot(n, normalize(vec3(-0.4, 0.75, 0.75))));
-    float facing = abs(dot(n, view));
-    float fresnel = pow(1.0 - facing, 2.2);
-    float flow = 0.5 + 0.5 * sin(local.x * 3.5 + local.y * 4.2 - reflection.x * 5.0 + time * 0.24);
-    float secondary = 0.5 + 0.5 * cos(local.x * 5.0 - local.y * 2.5 + reflection.y * 6.0);
-    float strip = exp(-13.0 * pow(reflection.y + local.x * 0.32 - 0.53, 2.0));
-    float softbox = pow(max(0.0, dot(reflection, normalize(vec3(-0.37, 0.52, 0.77)))), 7.0);
-    float rim = pow(max(0.0, dot(reflection, normalize(vec3(0.85, -0.14, 0.55)))), 6.0);
-    vec3 cobalt = vec3(0.06, 0.17, 0.58);
-    vec3 violet = vec3(0.41, 0.21, 0.78);
-    vec3 cyan = vec3(0.05, 0.72, 0.95);
-    vec3 pearl = vec3(0.79, 0.85, 1.0);
-    vec3 pigment = mix(cobalt, violet, secondary * 0.77);
-    pigment = mix(pigment, cyan, pow(flow, 3.0) * 0.87);
-    float edge = 1.0 - smoothstep(0.01, 0.08, abs(abs(local.z) - 0.15));
-    float brushed = 0.008 * sin(local.x * 91.0 + local.y * 29.0);
-    vec3 color = pigment * (0.61 + 0.46 * diffuse);
-    color = mix(color, pearl, 0.15 + 0.46 * strip * diffuse + 0.43 * softbox);
-    color += rim * vec3(0.07, 0.16, 0.27) + fresnel * vec3(0.15, 0.10, 0.29);
-    color += (edge * (0.16 * diffuse + 0.31 * softbox) + brushed) * pearl;
-    gl_FragColor = vec4(clamp(color, 0.0, 1.0), 1.0);
-  }
-`;
-
-function normalize(vector) {
-  const length = Math.hypot(...vector);
-  return vector.map((value) => value / length);
-}
-
-function insetCorner(previous, point, next, amount) {
-  const incoming = normalize([previous[1] - point[1], point[0] - previous[0]]);
-  const outgoing = normalize([point[1] - next[1], next[0] - point[0]]);
-  const direction = normalize([incoming[0] + outgoing[0], incoming[1] + outgoing[1]]);
-  const miter = amount / (direction[0] * incoming[0] + direction[1] * incoming[1]);
-  return [point[0] + direction[0] * miter, point[1] + direction[1] * miter];
-}
-
-function beveledPrism(outline) {
-  const profile = [
-    [-.20, .072], [-.192, .044], [-.174, .020], [-.151, .005], [-.128, 0],
-    [.128, 0], [.151, .005], [.174, .020], [.192, .044], [.20, .072]
-  ];
-  const points = profile.map(([z, bevel]) => outline.map((point, index) => [
-    ...insetCorner(outline.at(index - 1), point, outline[(index + 1) % outline.length], bevel), z
-  ]));
-  const data = [];
-  const triangle = (a, b, c) => {
-    const u = b.map((value, i) => value - a[i]);
-    const v = c.map((value, i) => value - a[i]);
-    const normal = normalize([u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]);
-    [a, b, c].forEach((point) => data.push(...point, ...normal));
-  };
-  for (let layer = 0; layer < points.length - 1; layer += 1) {
-    const start = points[layer];
-    const end = points[layer + 1];
-    start.forEach((point, index) => {
-      const next = (index + 1) % start.length;
-      triangle(point, start[next], end[next]);
-      triangle(point, end[next], end[index]);
-    });
-  }
-  const back = points[0];
-  const front = points.at(-1);
-  for (let index = 1; index < outline.length - 1; index += 1) {
-    triangle(front[0], front[index], front[index + 1]);
-    triangle(back[0], back[index + 1], back[index]);
-  }
-  return data;
-}
-
-function linkProgram(gl) {
-  const program = gl.createProgram();
-  const shaders = [[gl.VERTEX_SHADER, vertexSource], [gl.FRAGMENT_SHADER, fragmentSource]];
-  for (const [type, source] of shaders) {
-    const shader = gl.createShader(type);
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-      gl.deleteShader(shader);
-      gl.deleteProgram(program);
-      return null;
-    }
-    gl.attachShader(program, shader);
-    gl.deleteShader(shader);
-  }
-  gl.linkProgram(program);
-  if (gl.getProgramParameter(program, gl.LINK_STATUS)) return program;
-  gl.deleteProgram(program);
-  return null;
-}
-
-export function createZRenderer(canvas) {
-  const gl = canvas.getContext('webgl', {
-    alpha: true,
-    antialias: true,
-    depth: true,
-    powerPreference: 'low-power',
-    failIfMajorPerformanceCaveat: true
-  });
-  if (!gl) return null;
-  const program = linkProgram(gl);
-  if (!program) return null;
-
-  const vertices = [];
-  const meshes = pieces.map((piece) => {
-    const first = vertices.length / 6;
-    vertices.push(...beveledPrism(piece));
-    const center = piece.reduce(([x, y, z], [px, py]) => [x + px / piece.length, y + py / piece.length, z], [0, 0, 0]);
-    return { first, count: vertices.length / 6 - first, center };
-  });
-  gl.useProgram(program);
-  gl.enable(gl.DEPTH_TEST);
-  gl.enable(gl.CULL_FACE);
-  gl.clearColor(0, 0, 0, 0);
-  const buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
-  ['position', 'normal'].forEach((name, index) => {
-    const attribute = gl.getAttribLocation(program, name);
-    gl.enableVertexAttribArray(attribute);
-    gl.vertexAttribPointer(attribute, 3, gl.FLOAT, false, 24, index * 12);
-  });
-
-  const uniforms = Object.fromEntries(
-    ['aspect', 'cameraAngle', 'pieceAngle', 'offset', 'center', 'scale', 'time']
-      .map((name) => [name, gl.getUniformLocation(program, name)])
-  );
+  const camera = new THREE.PerspectiveCamera(37, 1, .06, 45);
+  const { parts, animate } = buildTechnologyModel(scene, high);
+  const angles = [.58,.43,10.9];
+  const current = new Map([...parts].map(([name]) => [name, omitted.slice()]));
   let width = 0;
   let height = 0;
+  let pixelRatio = 0;
+  let budget = high ? 1.45 : 1;
+  let busyFrames = 0;
+  let previousTime = 0;
+  let time = 0;
 
-  return ({ yaw, pitch, roll, spread, time }) => {
-    const ratio = Math.min(devicePixelRatio || 1, 1.5, 960 / Math.max(canvas.clientWidth, canvas.clientHeight, 1));
-    const nextWidth = Math.max(1, Math.round(canvas.clientWidth * ratio));
-    const nextHeight = Math.max(1, Math.round(canvas.clientHeight * ratio));
-    if (width !== nextWidth || height !== nextHeight) {
-      width = nextWidth;
-      height = nextHeight;
-      canvas.width = width;
-      canvas.height = height;
-      gl.viewport(0, 0, width, height);
-      gl.uniform2f(uniforms.aspect, Math.min(1, height / width), Math.min(1, width / height));
+  function resize() {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (!w || !h) return false;
+    const ratio = Math.min(devicePixelRatio || 1, budget, 1060 / Math.max(w,h));
+    if (w !== width || h !== height || pixelRatio !== ratio) {
+      width = w;
+      height = h;
+      pixelRatio = ratio;
+      renderer.setPixelRatio(ratio);
+      renderer.setSize(w,h,false);
+      camera.aspect = w / h;
+      camera.zoom = Math.min(1.06, Math.max(.69, w / h));
+      camera.updateProjectionMatrix();
     }
+    return true;
+  }
 
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.uniform3f(uniforms.cameraAngle, pitch, yaw, roll);
-    gl.uniform1f(uniforms.scale, .71 - spread * .22);
-    gl.uniform1f(uniforms.time, time);
-    meshes.forEach(({ first, count, center }, index) => {
-      const side = 1 - index;
-      const middle = index === 1;
-      gl.uniform3f(uniforms.center, ...center);
-      gl.uniform3f(uniforms.pieceAngle, spread * side * .29, spread * (middle ? -.52 : .22 * side), spread * (.12 + side * .31));
-      const verticalOffset = index === 0 ? .79 : side * .51 + .04;
-      gl.uniform3f(uniforms.offset, spread * (middle ? -.40 : .38 * side), spread * verticalOffset, spread * (middle ? .42 : -.08 * side));
-      gl.drawArrays(gl.TRIANGLES, first, count);
-    });
+  return (request, now, reset = false) => {
+    const delta = previousTime && !reset ? Math.min((now - previousTime) * .001,.05) : .016;
+    const realDelta = now - previousTime;
+    if (high && previousTime && !reset) {
+      busyFrames = realDelta > 23 && realDelta < 100 ? busyFrames + 1 : Math.max(0,busyFrames-1);
+      if (busyFrames >= 24 && budget > .90) {
+        budget = Math.max(.90,budget - .16);
+        busyFrames = 0;
+      }
+    }
+    previousTime = now;
+    if (!resize()) return false;
+    time += delta;
+    const { from, to, amount, pointerX, pointerY, scroll } = request;
+    const openness = .33 + .67 * (.5 + .5 * Math.cos(time * .63));
+    const hero = mix(Number(from === 'hero'),Number(to === 'hero'),amount);
+    const ease = reset ? 1 : 1 - Math.exp(-delta * 9);
+    let index = 0;
+    for (const [name, part] of parts) {
+      const initial = space[from][name] || omitted;
+      const destination = space[to][name] || omitted;
+      const next = current.get(name);
+      const layerTravel = layers.has(name) ? mix(1,openness,hero) : 1;
+      const floating = drift.has(name) ? .08 * Math.sin(time * 1.3 + index * .8) : .021 * Math.sin(time * 1.15 + index * .6);
+      for (let i = 0; i < next.length; i += 1) {
+        let target = mix(initial[i],destination[i],amount);
+        if (i === 1) target = target * layerTravel + floating * mix(initial[6],destination[6],amount);
+        if (i === 4 && name === 'neural') target += time * .24;
+        if (i === 4 && name === 'cube') target += time * .48;
+        next[i] = mix(next[i],target,ease);
+      }
+      part.visible = next[6] > .012;
+      if (part.visible) {
+        part.position.set(next[0],next[1],next[2]);
+        part.rotation.set(next[3],next[4],next[5]);
+        part.scale.setScalar(next[6]);
+      }
+      index += 1;
+    }
+    const startCamera = cameraPositions[from];
+    const endCamera = cameraPositions[to];
+    const focus = [
+      mix(startCamera[0],endCamera[0],amount) + pointerX * .37 + scroll * .16,
+      mix(startCamera[1],endCamera[1],amount) - pointerY * .27,
+      mix(startCamera[2],endCamera[2],amount)
+    ];
+    focus.forEach((value,i) => { angles[i] = mix(angles[i],value,ease); });
+    const [yaw, tilt, distance] = angles;
+    camera.position.set(Math.sin(yaw) * Math.cos(tilt) * distance,Math.sin(tilt) * distance,Math.cos(yaw) * Math.cos(tilt) * distance);
+    camera.lookAt(0,0,0);
+    activeLight.position.set(pointerX * 4,.8 + pointerY * 2.1,2.7);
+    activeLight.intensity = 9 + 3 * Math.sin(time * 1.7);
+    animate(time,mix(.81,openness,hero),clamp(distance / 11,.59,1),pointerX,pointerY);
+    renderer.render(scene,camera);
+    return true;
   };
 }

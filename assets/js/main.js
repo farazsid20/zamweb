@@ -62,7 +62,7 @@
   mobile.addEventListener('change', () => setMenu(false));
 
   const loader = $('.brand-loader');
-  const heroImage = $('.z-artboard-hero img');
+  const heroImage = $('.core-stage-hero img');
   if (loader && heroImage && !heroImage.complete) {
     root.classList.add('loading');
     const finish = () => {
@@ -222,7 +222,8 @@
     window.addEventListener('scroll', loadMotion, { once: true, passive: true });
   }
 
-  if (heroImage) import('./studio.js').catch(() => {});
+  if ($('[data-device-exhibit]')) import('./studio.js').catch(() => {});
+  if ($('[data-core-scene]')) import('./technology.js').catch(() => {});
 
   const marqueeToggle = $('.marquee-toggle');
   if (marqueeToggle) {
