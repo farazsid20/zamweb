@@ -5,6 +5,15 @@
   --studio-rule: color-mix(in srgb, var(--primary-text) 13%, var(--line));
   --studio-mono: 'Space Grotesk', ui-monospace, monospace;
 }
+:root:not([data-theme="dark"]) {
+  --ink: #0f172a;
+  --paper: #f8fafc;
+  --surface: #f2f5fc;
+  --primary: #2563ff;
+  --primary-text: #2b44b8;
+  --line: #dce4f1;
+  --glass: #f8fafce5;
+}
 [data-theme="dark"] {
   --studio-silver: #20264e;
   --studio-lilac: #2b2254;

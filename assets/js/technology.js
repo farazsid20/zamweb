@@ -26,9 +26,13 @@ let userPaused = false;
 let dirty = true;
 let firstFrame = true;
 
-function canRun() {
-  return !media.matches && !userPaused && !document.hidden && !unavailable &&
-    !connection?.saveData && !['slow-2g','2g'].includes(connection?.effectiveType);
+function motionAllowed() {
+  return !media.matches && !userPaused && !document.hidden;
+}
+
+function canRender() {
+  return motionAllowed() && !unavailable && !connection?.saveData &&
+    !['slow-2g','2g'].includes(connection?.effectiveType);
 }
 
 function syncButton() {
@@ -41,7 +45,7 @@ function syncButton() {
 }
 
 function schedule() {
-  if (!id && active && canRun()) id = requestAnimationFrame(frame);
+  if (!id && active && motionAllowed()) id = requestAnimationFrame(frame);
 }
 
 function stop() {
@@ -62,7 +66,7 @@ function switchStage(stage) {
     canvas.remove();
     return;
   }
-  if (renderer && canRun()) {
+  if (renderer && canRender()) {
     active.querySelector('.core-canvas-host').append(canvas);
     firstFrame = true;
   }
@@ -120,8 +124,8 @@ function readRequest() {
 
 function frame(now) {
   id = 0;
-  if (!active || !canRun()) return;
-  if (!renderer) {
+  if (!active || !motionAllowed()) return;
+  if (!renderer || !canRender()) {
     if (dirty) { readRequest(); dirty = false; }
     return;
   }
@@ -152,7 +156,7 @@ function frame(now) {
 }
 
 async function boot() {
-  if (renderer || loading || !active || !canRun()) return;
+  if (renderer || loading || !active || !canRender()) return;
   if (coarse && (navigator.hardwareConcurrency || 4) < 4) return;
   context ||= canvas.getContext('webgl2',{
     alpha: true, antialias: high, depth: true, powerPreference: 'low-power',
@@ -165,7 +169,7 @@ async function boot() {
   loading = true;
   try {
     const { createTechnologyRenderer } = await import('./hero-3d.js');
-    if (!canRun()) return;
+    if (!canRender()) return;
     renderer = createTechnologyRenderer(canvas,context,high);
     syncButton();
     if (active) {
@@ -189,7 +193,7 @@ if ('IntersectionObserver' in window) {
   stages.forEach((stage) => {
     observer.observe(stage);
     stage.addEventListener('pointermove',(event) => {
-      if (stage !== active || event.pointerType === 'touch' || !canRun()) return;
+      if (stage !== active || event.pointerType === 'touch' || !motionAllowed()) return;
       const rect = stage.getBoundingClientRect();
       pointerX = (event.clientX - rect.left) / rect.width - .5;
       pointerY = (event.clientY - rect.top) / rect.height - .5;
