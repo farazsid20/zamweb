@@ -16,76 +16,313 @@
     <meta name="twitter:title" content="Pricing | ZAM WEB DEVELOPERS" />
     <meta name="twitter:description" content="Explore premium website and software development pricing packages from ZAM WEB DEVELOPERS." />
     <meta name="twitter:image" content="https://zamai.shop/assets/images/founder.jpg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script>
+      document.documentElement.classList.add('enhanced');
+      try {
+        if (localStorage.getItem('zam-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+    <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/studio.css">
+    <script src="assets/js/main.js" defer></script>
   </head>
-  <body>
-    <div id="loading-screen"><div class="loader"><div class="loader-ring"></div><div>Loading pricing options...</div></div></div>
-    <div id="scroll-progress"></div>
-    <div id="cursor-follower"></div>
-    <div class="page-transition"></div>
+  <body id="top" class="page-pricing">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <header class="site-header">
       <div class="container">
         <nav class="navbar" aria-label="Primary navigation">
-          <a class="brand" href="index.html"><span class="brand-mark"></span><span>ZAM WEB DEVELOPERS</span></a>
+          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">Z</span><span class="brand-type"><b>ZAM</b><span>WEB DEVELOPERS</span></span></a>
           <div class="nav-links" id="site-nav">
             <a href="index.html">Home</a>
-            <a href="services.html">Services</a>
-            <a href="portfolio.html">Portfolio</a>
-            <a href="pricing.html" class="active">Pricing</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
+            <div class="nav-drop">
+              <a href="services.html">Services</a><button class="services-toggle" type="button" aria-label="Service categories" aria-expanded="false" aria-controls="services-menu" hidden><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#chevron"></use></svg></button>
+              <div class="nav-submenu" id="services-menu" hidden>
+                <a href="services.html#website-development"><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#web"></use></svg>Website Development</a><a href="services.html#software-development"><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#code"></use></svg>Software Development</a><a href="services.html#ai-integration"><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#brain"></use></svg>AI Integration</a><a href="services.html#e-commerce"><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#cart"></use></svg>E-Commerce Development</a>
+              </div>
+            </div>
+            <a href="portfolio.html">Portfolio</a><a href="pricing.html" aria-current="page">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="mobile-consult" href="contact.html#inquiry">Free Consultation</a>
           </div>
-          <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
-          <div class="nav-actions"><button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">☀︎</button><a class="btn" href="contact.html">Request Quote</a></div>
+          <div class="nav-actions">
+            <button class="icon-btn" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden><svg class="icon moon" aria-hidden="true"><use href="assets/images/interface.svg#moon"></use></svg><svg class="icon sun" aria-hidden="true"><use href="assets/images/interface.svg#sun"></use></svg></button> <a class="btn nav-cta" href="contact.html#inquiry">Free Consultation<svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#out"></use></svg></a> <button class="icon-btn menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav" hidden><svg class="icon menu-icon" aria-hidden="true"><use href="assets/images/interface.svg#menu"></use></svg><svg class="icon close-icon" aria-hidden="true"><use href="assets/images/interface.svg#close"></use></svg></button>
+          </div>
         </nav>
       </div>
     </header>
-
-    <main>
-      <section class="page-intro"><div class="container reveal"><div class="eyebrow">Pricing / Clear starting points</div><h1>Investment for what is next.</h1><p>Explore our existing project packages. Every engagement can be shaped around your goals, timeline and requirements.</p></div></section>
-      <section class="section-shell">
-        <div class="container">
-          <div class="section-heading reveal">
-            <div>
-              <div class="eyebrow-small">Pricing</div>
-              <h2>Flexible investment options for every stage of growth.</h2>
-            </div>
-            <p>Every package is tailored to your goals, timeline and business complexity. We also offer enterprise custom solutions for complex operations.</p>
+    <main id="main">
+      <section class="page-intro theme-mint">
+        <div class="container intro-grid">
+          <div>
+            <p class="eyebrow">Pricing</p>
+            <h1>A clear starting point<br>for <span class="gradient-text">your next build.</span></h1>
+            <p class="lede">Compare website and software packages. Final scope, timing and investment are confirmed after discovery.</p>
+            <a class="btn-secondary" href="#compare">Compare plans<svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#down"></use></svg></a>
           </div>
-          <div class="pricing-grid">
-            <article class="pricing-card reveal"><h3>Starter Website</h3><p>Professional single-page website for new businesses and personal brands.</p><div class="price">₹5,999 <small>/ project</small></div><ul><li>Up to 5 sections</li><li>Responsive design</li><li>Basic SEO</li><li>1 revision round</li></ul><a class="btn" href="contact.html">Choose Starter</a></article>
-            <article class="pricing-card featured reveal"><h3>Business Website</h3><p>Brand-first website package for companies that want stronger visibility and trust.</p><div class="price">₹18,999 <small>/ project</small></div><ul><li>Up to 10 sections</li><li>Premium UI design</li><li>Advanced SEO</li><li>Unlimited revisions</li></ul><a class="btn" href="contact.html">Choose Business</a></article>
-            <article class="pricing-card reveal"><h3>Professional Website</h3><p>Multi-page website with polished storytelling, conversions and maintenance support.</p><div class="price">₹39,999 <small>/ project</small></div><ul><li>Custom pages</li><li>Animation & performance</li><li>Analytics setup</li><li>Support plan</li></ul><a class="btn" href="contact.html">Choose Professional</a></article>
-            <article class="pricing-card reveal"><h3>E-Commerce Website</h3><p>Conversion-driven storefront with product pages and secure checkout flow.</p><div class="price">₹64,999 <small>/ project</small></div><ul><li>Product catalog</li><li>Cart & checkout</li><li>SEO friendly</li><li>Ongoing optimization</li></ul><a class="btn" href="contact.html">Choose E-Commerce</a></article>
-            <article class="pricing-card reveal"><h3>Custom Software</h3><p>Custom business software, dashboards and integrated workflows tailored to operations.</p><div class="price">₹1,25,000+</div><ul><li>Requirement analysis</li><li>Custom modules</li><li>API integrations</li><li>Deployment support</li></ul><a class="btn" href="contact.html">Request Custom Quote</a></article>
-            <article class="pricing-card reveal"><h3>Enterprise Solution</h3><p>Complex systems for multi-team operations, compliance and long-term digital transformation.</p><div class="price">Custom</div><ul><li>Strategy & roadmap</li><li>Enterprise architecture</li><li>Security & governance</li><li>Dedicated support</li></ul><a class="btn" href="contact.html">Book Consultation</a></article>
+          <div class="service-art art-layers" aria-hidden="true">
+            <div class="art-world">
+              <i class="art-layer a"></i><i class="art-layer b"></i><i class="art-layer c"></i>
+              <div class="art-core"><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#layers"></use></svg></div>
+            </div>
           </div>
         </div>
       </section>
-
-      <section class="section-shell"><div class="container"><div class="section-heading reveal"><div><div class="eyebrow-small">The right fit</div><h2>A useful starting point, shaped around your needs.</h2></div><p>Choose a package to begin the conversation. Final scope, timing and investment are confirmed after we understand your requirements.</p></div><div class="why-grid"><article class="why-card reveal"><i>01</i><h3>Tell us what matters</h3><p>Share your goals, audience, timeline and the essentials your project needs.</p></article><article class="why-card reveal"><i>02</i><h3>Get a clear recommendation</h3><p>We will discuss a suitable package and clarify the scope before work begins.</p></article><article class="why-card reveal"><i>03</i><h3>Build with confidence</h3><p>Move forward with an agreed plan, milestones and a direct line to the team.</p></article><article class="why-card reveal"><i>↗</i><h3>Need something custom?</h3><p>Complex applications and integrations receive a tailored quote after discovery.</p></article></div><div class="cta-banner reveal" style="margin-top:24px"><div class="eyebrow-small">Let's plan your project</div><h2>Tell us what you're looking to build.</h2><a class="btn" href="contact.html">Request a Quote</a></div></div></section>
-
-      <section class="section-shell">
+      <section class="section-shell pricing-section">
         <div class="container">
-          <div class="calculator-card reveal">
-            <div class="eyebrow-small">Project cost calculator</div>
-            <h2>Estimate your website project budget in seconds.</h2>
-            <div class="range-row">
-              <label for="budget-range">Estimated project value</label>
-              <input id="budget-range" type="range" min="5000" max="200000" step="5000" value="25000" />
-              <div class="output" id="budget-output">₹25,000+</div>
+          <div class="section-heading reveal">
+            <div>
+              <p class="eyebrow">Project packages</p>
+              <h2>Find the right fit.</h2>
             </div>
-            <p>Prices vary based on features, integrations and timeline. A tailored quote will be shared after discovery.</p>
+          </div>
+          <div class="pricing-grid reveal-group">
+            <article class="pricing-card" data-tilt>
+              <div class="plan-top"><span class="icon-tile"><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#web"></use></svg></span></div>
+              <h3>Starter Website</h3>
+              <p>Professional single-page website for new businesses and personal brands.</p>
+              <div class="price">₹5,999 <small>/ project</small></div>
+              <ul>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Up to 5 sections</li>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Responsive design</li>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Basic SEO</li>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>1 revision round</li>
+              </ul>
+              <a class="btn-secondary" href="contact.html?plan=starter#inquiry">Choose Starter<svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#out"></use></svg></a>
+            </article>
+            <article class="pricing-card featured" data-tilt>
+              <div class="plan-top">
+                <span class="icon-tile"><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#bolt"></use></svg></span><span class=recommended>Recommended</span>
+              </div>
+              <h3>Business Website</h3>
+              <p>Brand-first website package for companies that want stronger visibility and trust.</p>
+              <div class="price">₹18,999 <small>/ project</small></div>
+              <ul>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Up to 10 sections</li>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Premium UI design</li>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Advanced SEO</li>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Unlimited revisions</li>
+              </ul>
+              <a class="btn" href="contact.html?plan=business#inquiry">Choose Business<svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#out"></use></svg></a>
+            </article>
+            <article class="pricing-card" data-tilt>
+              <div class="plan-top"><span class="icon-tile"><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#layers"></use></svg></span></div>
+              <h3>Professional Website</h3>
+              <p>Multi-page website with polished storytelling, conversions and maintenance support.</p>
+              <div class="price">₹39,999 <small>/ project</small></div>
+              <ul>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Custom pages</li>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Animation & performance</li>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Analytics setup</li>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Support plan</li>
+              </ul>
+              <a class="btn-secondary" href="contact.html?plan=professional#inquiry">Choose Professional<svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#out"></use></svg></a>
+            </article>
+            <article class="pricing-card" data-tilt>
+              <div class="plan-top"><span class="icon-tile"><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#cart"></use></svg></span></div>
+              <h3>E-Commerce Website</h3>
+              <p>Conversion-driven storefront with product pages and secure checkout flow.</p>
+              <div class="price">₹64,999 <small>/ project</small></div>
+              <ul>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Product catalog</li>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Cart & checkout</li>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>SEO friendly</li>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Ongoing optimization</li>
+              </ul>
+              <a class="btn-secondary" href="contact.html?plan=ecommerce#inquiry">Choose E-Commerce<svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#out"></use></svg></a>
+            </article>
+            <article class="pricing-card" data-tilt>
+              <div class="plan-top"><span class="icon-tile"><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#code"></use></svg></span></div>
+              <h3>Custom Software</h3>
+              <p>Custom business software, dashboards and integrated workflows tailored to operations.</p>
+              <div class="price">₹1,25,000+</div>
+              <ul>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Requirement analysis</li>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Custom modules</li>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>API integrations</li>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Deployment support</li>
+              </ul>
+              <a class="btn-secondary" href="contact.html?plan=software#inquiry">Request Custom Quote<svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#out"></use></svg></a>
+            </article>
+            <article class="pricing-card" data-tilt>
+              <div class="plan-top"><span class="icon-tile"><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#server"></use></svg></span></div>
+              <h3>Enterprise Solution</h3>
+              <p>Complex systems for multi-team operations, compliance and long-term digital transformation.</p>
+              <div class="price">Custom</div>
+              <ul>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Strategy & roadmap</li>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Enterprise architecture</li>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Security & governance</li>
+                <li><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#check"></use></svg>Dedicated support</li>
+              </ul>
+              <a class="btn-secondary" href="contact.html?plan=enterprise#inquiry">Book Consultation<svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#out"></use></svg></a>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section-shell compare-section" id="compare">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div>
+              <p class="eyebrow">Plan comparison</p>
+              <h2>Compare packages at a glance.</h2>
+            </div>
+          </div>
+          <fieldset class="compare-options" hidden>
+            <legend>Choose plans to compare</legend>
+            <label><input type="checkbox" value="1" checked> Starter Website</label><label><input type="checkbox" value="2" checked> Business Website</label><label><input type="checkbox" value="3" checked> Professional Website</label><label><input type="checkbox" value="4" checked> E-Commerce Website</label><label><input type="checkbox" value="5" checked> Custom Software</label><label><input type="checkbox" value="6" checked> Enterprise Solution</label>
+          </fieldset>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Pricing comparison">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">Package</th>
+                  <th scope="col">Starter Website</th>
+                  <th scope="col">Business Website</th>
+                  <th scope="col">Professional Website</th>
+                  <th scope="col">E-Commerce Website</th>
+                  <th scope="col">Custom Software</th>
+                  <th scope="col">Enterprise Solution</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Price</th>
+                  <td>₹5,999 <small>/ project</small></td>
+                  <td>₹18,999 <small>/ project</small></td>
+                  <td>₹39,999 <small>/ project</small></td>
+                  <td>₹64,999 <small>/ project</small></td>
+                  <td>₹1,25,000+</td>
+                  <td>Custom</td>
+                </tr>
+                <tr>
+                  <th scope="row">Includes</th>
+                  <td>
+                    <ul>
+                      <li>Up to 5 sections</li>
+                      <li>Responsive design</li>
+                      <li>Basic SEO</li>
+                      <li>1 revision round</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Up to 10 sections</li>
+                      <li>Premium UI design</li>
+                      <li>Advanced SEO</li>
+                      <li>Unlimited revisions</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Custom pages</li>
+                      <li>Animation & performance</li>
+                      <li>Analytics setup</li>
+                      <li>Support plan</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Product catalog</li>
+                      <li>Cart & checkout</li>
+                      <li>SEO friendly</li>
+                      <li>Ongoing optimization</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Requirement analysis</li>
+                      <li>Custom modules</li>
+                      <li>API integrations</li>
+                      <li>Deployment support</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Strategy & roadmap</li>
+                      <li>Enterprise architecture</li>
+                      <li>Security & governance</li>
+                      <li>Dedicated support</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="section-shell budget-section">
+        <div class="container">
+          <div class="budget-card reveal">
+            <div>
+              <p class="eyebrow">Project cost calculator</p>
+              <h2>Set a planning budget.</h2>
+              <p>Prices vary based on features, integrations and timeline. We’ll share a tailored quote after discovery.</p>
+            </div>
+            <div class="budget-controls">
+              <label for="budget-range">Estimated project value</label>
+              <output for="budget-range" id="budget-output">₹25,000+</output>
+              <input id="budget-range" type="range" min="5000" max="200000" step="5000" value="25000">
+              <div><span>₹5,000</span><span>₹2,00,000</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section-shell contact-cta">
+        <div class="container">
+          <div class="cta-panel reveal">
+            <div>
+              <p class="eyebrow">Let’s talk</p>
+              <h2>Have an Idea? Let’s Build Something Extraordinary.</h2>
+              <a class="btn" href="contact.html#inquiry">Start Your Project<svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#out"></use></svg></a>
+            </div>
+            <div class="globe-scene" aria-hidden="true">
+              <div class="globe-orbit"></div>
+              <div class="globe"><i></i><i></i><i></i><i></i><i></i></div>
+              <span class="globe-signal first"><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#mail"></use></svg></span><span class="globe-signal second"><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#chat"></use></svg></span>
+            </div>
           </div>
         </div>
       </section>
     </main>
-
-    <footer class="footer"><div class="container footer-grid"><div><div class="brand" style="margin-bottom:0.9rem;"><span class="brand-mark"></span><span>ZAM WEB DEVELOPERS</span></div><p>Premium websites, web apps, software and digital transformation services for ambitious businesses.</p></div><div><h3>Quick Links</h3><div class="footer-links"><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a></div></div><div><h3>Services</h3><div class="footer-links"><a href="services.html">Web Development</a><a href="services.html">E-Commerce</a><a href="services.html">Custom Software</a><a href="services.html">UI/UX & SEO</a></div></div><div><h3>Connect</h3><div class="socials"><a href="https://wa.me/919161007123" target="_blank" rel="noreferrer">WhatsApp</a><a href="mailto:farazsid20@gmail.com">Email</a><a href="tel:+919161007123">Phone</a></div></div></div><div class="container" style="margin-top:1.2rem;color:var(--muted);font-size:0.95rem;">© <span id="year"></span> ZAM WEB DEVELOPERS. All rights reserved.</div></footer>
-    <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
-    <script src="assets/js/main.js"></script>
+    <footer class="footer" data-motion-region>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">Z</span><span class="brand-type"><b>ZAM</b><span>WEB DEVELOPERS</span></span></a>
+            <p>Websites, software and AI solutions for ambitious businesses.</p>
+            <a class="footer-location" href="contact.html#inquiry"><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#pin"></use></svg>Sultanpur, Uttar Pradesh, India</a>
+          </div>
+          <div>
+            <h2>Explore</h2>
+            <a href="services.html">All services</a><a href="portfolio.html">Portfolio</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+          </div>
+          <div>
+            <h2>Services</h2>
+            <a href="services.html#website-development">Web development</a><a href="services.html#software-development">Custom software</a><a href="services.html#e-commerce">E-commerce</a><a href="services.html#ai-integration">AI integration</a>
+          </div>
+          <div>
+            <h2>Connect</h2>
+            <a href="mailto:farazsid20@gmail.com">farazsid20@gmail.com</a><a href="tel:+919161007123">+91 91610 07123</a><a href="https://wa.me/919161007123" target="_blank" rel="noopener noreferrer">WhatsApp <svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#out"></use></svg></a>
+          </div>
+          <div class="newsletter">
+            <h2>Newsletter</h2>
+            <form action="mailto:farazsid20@gmail.com" method="post" enctype="text/plain" data-newsletter>
+              <label class="sr-only" for="newsletter-email">Email for launch updates</label>
+              <div>
+                <input id="newsletter-email" name="email" type="email" placeholder="Your email address" autocomplete="email" required><button class="round-link" aria-label="Request newsletter subscription" type="submit"><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#arrow"></use></svg></button>
+              </div>
+              <p class="form-note" role="status">Request launch updates by email.</p>
+            </form>
+          </div>
+        </div>
+        <div class="footer-wordmark" aria-hidden="true">ZAM<span>.</span></div>
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> ZAM Web Developers</span><a href="#top" class="back-to-top">Back to top <svg class="icon arrow-up" aria-hidden="true"><use href="assets/images/interface.svg#down"></use></svg></a>
+        </div>
+      </div>
+    </footer>
+    <a class="whatsapp-float" href="https://wa.me/919161007123" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><svg class="icon " aria-hidden="true"><use href="assets/images/interface.svg#chat"></use></svg></a>
+    <div class="cursor-glow" aria-hidden="true"></div>
   </body>
 </html>

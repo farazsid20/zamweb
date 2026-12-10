@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="zam" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#53e2dc" />
-      <stop offset=".48" stop-color="#7b85ff" />
-      <stop offset="1" stop-color="#f17bc5" />
+      <stop stop-color="#3467ed" />
+      <stop offset=".62" stop-color="#6040e6" />
+      <stop offset="1" stop-color="#773ee1" />
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="19" fill="#10111d" />
-  <path d="M18 19h29v7L27 43h20v7H17v-7l20-17H18z" fill="url(#zam)" />
+  <rect width="64" height="64" rx="19" fill="url(#zam)" />
+  <path d="M18 18h29v7L27 43h20v7H17v-7l20-18H18z" fill="#fff" />
 </svg>
