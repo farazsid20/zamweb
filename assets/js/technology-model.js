@@ -590,12 +590,13 @@ export function buildTechnologyModel(scene, high) {
   const animate = (time, exploded, pocket, pointerX, pointerY) => {
     circuitMaterial.uniforms.clock.value = time;
     processorGlow.material.opacity = .42 + .11 * Math.sin(time * 2.7);
-    energy.scale.y = .40 + exploded * .68;
+    if (energy.visible) energy.scale.y *= .40 + exploded * .68;
     sparks.forEach((spark, index) => { spark.position.y = ((time * .78 + index * .38) % 3.1) - 1.50; });
     firstRing.rotation.z = .28 + time * .19;
     secondRing.rotation.z = -.09 - time * .14;
     firstRing.rotation.x = 1.27 + .13 * Math.sin(time * .43);
     secondRing.rotation.y = .31 + .14 * Math.sin(time * .32);
+    trim.rotation.y = secondRing.rotation.y;
     trim.rotation.z = .85 - time * .14;
     chips.forEach((chip,index) => {
       chip.position.y = chipLocations[index][1] + .16 * Math.sin(time * 1.41 + index * 2);
